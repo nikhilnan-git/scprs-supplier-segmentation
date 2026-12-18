@@ -27,6 +27,7 @@ A full run takes roughly 15 to 25 minutes on a laptop. Random seeds are fixed (2
 |---|---|---|
 | `SCPRS_Replication.ipynb` | Original analysis notebook (four-segment specification, six algorithms) | Table 3 (K = 4 rows), Appendix C |
 | `replication_run.py` | The notebook's code cells, run as a script; only the data and output paths differ | Same as above |
+| `nb_algorithms.py` | Verbatim copy of the notebook's algorithm cells (13 and 14), imported by the validation scripts | Used by `v05`, `v10` |
 | `pipeline.py` | The notebook's cleaning, feature, K-Means, and metric code wrapped as functions, plus tie-corrected Kruskal-Wallis and chi-square p-values | Used by all scripts below |
 | `v01_kmeans_landscape.py` | K = 4 solution across 40 seeds | Section 4.1 |
 | `v02_alt_solution.py` | Rival K = 4 partition | Section 4.1 |

@@ -4,9 +4,8 @@ import pickle, json, numpy as np, sys
 sys.path.insert(0,'.')
 from pipeline import ari, dist_matrix
 S=pickle.load(open('repro/state.pkl','rb')); X=S['X']; N=len(X); D=dist_matrix(X)
-nb=json.load(open('SCPRS_Replication.ipynb')); ns={'np':np}
-for ci in (13,14): exec(''.join(nb['cells'][ci]['source']),ns)
-km,gm,wd,spc,dbs=ns['kmeans'],ns['gmm'],ns['ward_linkage'],ns['spectral'],ns['dbscan_from_dist']
+import nb_algorithms as ns  # verbatim notebook cells 13-14
+km,gm,wd,spc,dbs=ns.kmeans,ns.gmm,ns.ward_linkage,ns.spectral,ns.dbscan_from_dist
 A=[('KMeans K=2',S['km2'],lambda Xs,Di:km(Xs,2,n_init=10)),('KMeans K=4',S['km4'],lambda Xs,Di:km(Xs,4,n_init=10)),
    ('DBSCAN',S['best_db'],lambda Xs,Di:dbs(Di,S['best_eps'],5)),('GMM',S['best_gm'],lambda Xs,Di:gm(Xs,4,max_iter=40)),
    ('Agglomerative K=4',S['agg'],lambda Xs,Di:wd(Xs,4,subsample=600)),('Spectral K=4',S['sp'],lambda Xs,Di:spc(Xs,4,subsample=600))]

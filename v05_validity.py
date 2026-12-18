@@ -14,11 +14,8 @@ k6 = np.load('out_k6.npy'); N = len(X)
 OUT = {}
 
 # ---------- (a) algorithm comparison at K=6 using notebook code ----------
-nb = _j.load(open('SCPRS_Replication.ipynb'))
-ns = {'np': np}
-for ci in (13, 14):
-    exec(''.join(nb['cells'][ci]['source']), ns)
-gmm_nb, ward_nb, spectral_nb, kmeans_nb = ns['gmm'], ns['ward_linkage'], ns['spectral'], ns['kmeans']
+import nb_algorithms as ns_  # verbatim notebook cells 13-14
+gmm_nb, ward_nb, spectral_nb, kmeans_nb = ns_.gmm, ns_.ward_linkage, ns_.spectral, ns_.kmeans
 DIST = dist_matrix(X)
 algos = {
     'K-Means': (lambda Xm: kmeans_nb(Xm, 6, n_init=30), lambda Xs: kmeans_nb(Xs, 6, n_init=10)),
