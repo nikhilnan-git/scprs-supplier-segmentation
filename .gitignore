@@ -1,0 +1,10 @@
+data/
+repro/
+fig/
+tables/
+log_*.txt
+out_*.json
+out_*.npy
+*.pkl
+__pycache__/
+.ipynb_checkpoints/
